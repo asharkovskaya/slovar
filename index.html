@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Мост или стена: словарь сленга поколения Z</title>
+<meta name="claude:search" content="Словарь молодёжного сленга поколения Z с поиском и фильтром по темам. Для каждого слова есть значение, пример и подсказка об уместности.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f7;--card:#fff;--tx:#231a1d;--mut:#6d5f63;--ac:#a50a37;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171214;--card:#241c1f;--tx:#f3ecee;--mut:#b9a9ae;--ac:#ff6b8f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171214;--card:#241c1f;--tx:#f3ecee;--mut:#b9a9ae;--ac:#ff6b8f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px}h1,h2{color:var(--ac);line-height:1.15}
+input,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--mut);border-radius:20px;padding:8px 14px}
+input{width:100%}button[aria-pressed=true]{border:2px solid var(--ac);color:var(--ac)}
+#f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+article{background:var(--card);border-radius:12px;padding:14px;border-left:4px solid var(--ac)}article h3{margin:0}article p{margin:6px 0 0}small{color:var(--mut)}
+</style></head><body><main>
+<h1>Мост или стена?</h1><p>Словарь сленга поколения Z: что значит слово, как звучит в речи и где оно уместно.</p>
+<input id="q" type="search" placeholder="Найти слово или значение" aria-label="Поиск"><div id="f"></div><p id="n"><small></small></p><div id="l"></div>
+<h2>Как сделать сленг мостом</h2><ul>
+<li>Сначала поймите слово, потом используйте.</li><li>Учитывайте ситуацию: с друзьями можно то, что неуместно в документе.</li>
+<li>Не копируйте молодёжную речь ради «своего в доску»: фальшь заметна.</li><li>Не понимаете — спросите собеседника без насмешки.</li><li>В официальной речи объясняйте сленг или заменяйте нейтральным словом.</li></ul>
+<p><small>Значения сленга быстро меняются и зависят от компании. Учебный проект РАНХиГС, 2026. Куликов А. В., Шарковская А. Д.</small></p>
+</main><script>
+const E='Эмоции',P='Люди',A='Действия',O='Оценка';
+const D=`кринж|E|неловкость, стыд за другого|Это был такой кринж.
+рофл|E|шутка, нечто смешное|Да это рофл.
+вайб|E|атмосфера, настроение|Тут уютный вайб.
+жиза|E|«это про меня», жизненно|Дедлайн в ночь — жиза.
+триггерить|E|вызывать острую реакцию|Меня это триггерит.
+тильт|E|срыв, потеря самообладания|После пары я в тильте.
+ору|E|очень смешно|Ору с этого видео.
+флекс|A|хвастовство|Хватит флексить.
+чиллить|A|отдыхать, расслабляться|Вечером чиллим.
+чекать|A|проверять|Чекни почту.
+шипперить|A|желать, чтобы двое были парой|Мы их шипперим.
+форсить|A|навязчиво продвигать|Этот мем форсят.
+агриться|A|злиться|Не агрись.
+байтить|A|провоцировать или копировать|Он байтит на спор.
+задонить|A|перевести деньги автору|Задонил стримеру.
+краш|P|тот, кто очень нравится|Он мой краш.
+душнила|P|занудный человек|Не будь душнилой.
+нормис|P|человек с массовыми вкусами|Это мемы для нормисов.
+бумер|P|человек со «старыми» взглядами|Ну ты бумер.
+скуф|P|неухоженный мужчина средних лет (обидно)|Выглядит как скуф.
+тиммейт|P|товарищ по команде|Ищу тиммейта на проект.
+альтушка|P|девушка альтернативного стиля|Она типичная альтушка.
+имба|O|нечто очень сильное, отличное|Эта программа — имба.
+изи|O|легко|Зачёт был изи.
+база|O|верная, очевидная мысль|Выспаться — это база.
+пруф|O|доказательство|Где пруфы?
+токсик|O|неприятный, ядовитый в общении|Он токсик.
+рил|O|правда, серьёзно|Рил так сказал?
+слэй|O|превосходно, «ты сделала это»|Выступление — слэй!
+треш|O|нечто ужасное или дикое|Расписание — треш.
+зашквар|O|позорно, неприемлемо|Опоздать на защиту — зашквар.
+делулу|O|оторванные от реальности мечты|Это уже делулу.`.split('\n').map(r=>{const[w,c,m,x]=r.split('|');return{w,c:{E,P,A,O}[c],m,x}});
+let c='Все';const $=s=>document.querySelector(s);
+function draw(){const q=$('#q').value.toLowerCase().trim();const r=D.filter(d=>(c=='Все'||d.c==c)&&(d.w+' '+d.m).toLowerCase().includes(q)).sort((a,b)=>a.w.localeCompare(b.w,'ru'));
+$('#l').innerHTML=r.map(d=>`<article><h3>${d.w}</h3><small>${d.c}</small><p>${d.m}</p><p><i>«${d.x}»</i></p><p><small>Уместно: в неформальном общении</small></p></article>`).join('');
+$('#n small').textContent=r.length?'Найдено: '+r.length:'Ничего не найдено — попробуйте другое слово';}
+['Все',E,A,P,O].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n==c);b.onclick=()=>{c=n;document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};$('#f').append(b)});
+$('#q').oninput=draw;draw();
+</script></body></html>
